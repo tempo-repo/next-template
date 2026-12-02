@@ -1,0 +1,12 @@
+version: '2.4'
+
+services:
+  frontend:
+    build: .
+    container_name: ${COMPOSE_PROJECT_NAME}-nextjs
+    restart: unless_stopped
+    # For now, env variables are baked into image and there is no way to change
+    # them dynamically even if you put .env alongside production image.
+    env_file: .env
+    ports:
+      - "${PORT:-3000}:3000"
