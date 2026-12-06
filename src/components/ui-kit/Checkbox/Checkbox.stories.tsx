@@ -1,4 +1,5 @@
 import type { Meta } from '@storybook/nextjs-vite';
+import clsx from 'clsx';
 import { type ReactNode, useState } from 'react';
 
 import { StoryBuilder } from '@/utils/storybook';
@@ -14,7 +15,7 @@ export function TestComponent(): ReactNode {
         checked={value}
         onCheckedChange={v => setValue(v)}
       >
-        Check me
+        <p>Check me</p>
       </Checkbox>
     </>
   );

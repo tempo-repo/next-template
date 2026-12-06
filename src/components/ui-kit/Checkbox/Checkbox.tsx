@@ -1,6 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
+import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import type { CheckboxProps } from './Checkbox.props';
@@ -36,7 +37,11 @@ export function Checkbox({
 }: CheckboxProps): ReactNode {
   return (
     <div
-      className={clsx('cursor-pointer select-none', className)}
+      className={clsx(
+        'cursor-pointer select-none',
+        'flex items-center justify-center gap-[0.375rem]',
+        className,
+      )}
       onClick={e => {
         // Toggle state first
         onCheckedChange?.(!(checked ?? false));
@@ -46,7 +51,36 @@ export function Checkbox({
       }}
       {...props}
     >
-      {checked ? '+' : '-'} {children}
+      <Indicator checked={checked ?? false} />
+      {children}
+    </div>
+  );
+}
+
+function Indicator({
+  checked,
+}: Required<Pick<CheckboxProps, 'checked'>>): ReactNode {
+  return (
+    <div
+      className={clsx(
+        'bg-field-bg size-[1.125rem]',
+        'flex items-center justify-center',
+        'transition-colors',
+        'text-[transparent]',
+        'rounded-[.25rem]',
+        {
+          [`bg-primary-font`]: checked,
+          [`text-field-bg`]: checked,
+        },
+      )}
+    >
+      <div>
+        <Check
+          color='currentColor'
+          size={'0.875rem'}
+          strokeWidth={4}
+        />
+      </div>
     </div>
   );
 }

@@ -7,12 +7,14 @@
 @theme {
   --color-primary-bg: white;
   --color-primary-font: black;
+  --color-field-bg: rgb(177, 175, 175);
 }
 
 @layer theme {
   html.dark {
     --color-primary-bg: black;
     --color-primary-font: white;
+    --color-field-bg: rgb(177, 175, 175);
   }
 }
 
