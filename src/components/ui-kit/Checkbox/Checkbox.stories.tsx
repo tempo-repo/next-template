@@ -1,5 +1,4 @@
 import type { Meta } from '@storybook/nextjs-vite';
-import clsx from 'clsx';
 import { type ReactNode, useState } from 'react';
 
 import { StoryBuilder } from '@/utils/storybook';
